@@ -57,6 +57,7 @@ h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.02em;color:var(--navy)}
 .btn svg{width:18px;height:18px;flex:none}
 .btn--primary{background:linear-gradient(135deg,var(--blue-2),var(--blue));color:#fff;box-shadow:0 10px 24px -10px rgba(29,78,216,.7)}
 .btn--primary:hover{box-shadow:0 16px 30px -10px rgba(29,78,216,.8);transform:translateY(-2px)}
+.btn.btn--off{background:#e8edf6;color:#8a96b0;border-color:#e8edf6;box-shadow:none;cursor:default;pointer-events:none}
 .btn--ghost{background:#fff;color:var(--blue);border-color:var(--sky-2)}
 .btn--ghost:hover{border-color:var(--blue-2);background:var(--sky);transform:translateY(-2px)}
 .btn:active{transform:scale(.97)}
@@ -374,6 +375,13 @@ var CONFIG = {
     var url = CONFIG.links[k];
     document.querySelectorAll('[data-link="' + k + '"]').forEach(function (el) {
       if (url) { el.setAttribute("href", url); }
+      else if (el.classList.contains("btn--primary") && el.closest(".card-foot")) {
+        el.classList.add("btn--off");
+        el.setAttribute("aria-disabled", "true");
+        el.setAttribute("tabindex", "-1");
+        el.textContent = "Em breve";
+        el.addEventListener("click", function (e) { e.preventDefault(); });
+      }
       else { el.addEventListener("click", function (e) { e.preventDefault(); }); }
     });
   });
